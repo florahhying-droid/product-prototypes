@@ -188,5 +188,12 @@ ai_offline = ai_offline.replace('>原版原型</a>', '>标准版</a>').replace('
 ai_offline = ai_offline.replace("p.asin=row.querySelector('[data-field=\"reference\"]').value.trim().toUpperCase();", "s.reference=row.querySelector('[data-field=\"reference\"]').value.trim().toUpperCase();").replace('pendingEscape(p.asin)}<br>${pendingEscape(s.referenceType', 'pendingEscape(s.reference??p.asin)}<br>${pendingEscape(s.referenceType')
 ai_offline = ai_offline.replace('配件搭配清单', '产品包装清单')
 ai_offline = ai_offline.replace('海运-多渠道利润测算（OP） <button', '利润测算结果 <button').replace('data-pending-help="全部平台店铺利润大于0，且有一个大于10%时可算利润通过。"', 'data-pending-help="海运-多渠道利润测算（OP）：所有平台店铺利润率均大于0%，且至少1家大于10%，判定为利润通过；否则不通过。"')
+# Route old web links before the browser reaches the embedded offline assets.
+legacy_web_redirect = '''<script>
+if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+  window.location.replace('ai-index.html' + window.location.search + window.location.hash);
+}
+</script>'''
+ai_offline = ai_offline.replace('<head>', '<head>' + legacy_web_redirect, 1)
 (root / '市场分析报告AI辅助原型.html').write_text(ai_offline, encoding='utf-8')
 print('Created AI source copy and standalone prototype')
